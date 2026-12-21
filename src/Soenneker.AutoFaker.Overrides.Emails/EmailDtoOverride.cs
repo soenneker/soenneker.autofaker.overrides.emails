@@ -17,14 +17,16 @@ public sealed class EmailDtoOverride : AutoFakerOverride<EmailDto>
     public override void Generate(AutoFakerOverrideContext context)
     {
         var target = (context.Instance as EmailDto)!;
-        target.To = [context.Faker.Internet.Email()];
-        target.Cc = context.Faker.Random.Bool() ? [context.Faker.Internet.Email()] : null;
-        target.Bcc = context.Faker.Random.Bool() ? [context.Faker.Internet.Email()] : null;
-        target.ReplyTo = context.Faker.Internet.Email();
-        target.Name = context.Faker.Name.FullName();
-        target.Address = context.Faker.Internet.Email();
-        target.Subject = context.Faker.Lorem.Sentence();
-        target.Body = context.Faker.Lorem.Paragraphs(2);
-        target.Format = context.Faker.PickRandom<EmailFormat>();
+        var faker = context.Faker;
+        target.To = [faker.Internet.Email()];
+        target.Cc = faker.Random.Bool() ? [faker.Internet.Email()] : null;
+        target.Bcc = faker.Random.Bool() ? [faker.Internet.Email()] : null;
+        target.ReplyTo = faker.Internet.Email();
+        target.Name = faker.Name.FullName();
+        target.Address = faker.Internet.Email();
+        target.Subject = faker.Lorem.Sentence();
+        target.Body = faker.Lorem.Paragraphs(2);
+        var formats = EmailFormat.Values;
+        target.Format = formats[faker.Random.Int(0, formats.Length - 1)];
     }
 }
