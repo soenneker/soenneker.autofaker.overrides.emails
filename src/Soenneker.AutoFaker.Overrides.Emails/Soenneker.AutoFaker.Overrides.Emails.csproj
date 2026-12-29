@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Dtos.Email" Version="11.0.360" />
-        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1073" />
+        <PackageReference Include="Soenneker.Utils.AutoBogus" Version="11.0.1074" />
     </ItemGroup>
 </Project>
